@@ -1,7 +1,7 @@
 export const site = {
   name: 'The Field Guide',
   shortName: 'Field Guide',
-  url: 'https://adineo-cmd.github.io/self-improvement-field-guide',
+  url: 'https://zenithal-409.github.io/self-improvement-field-guide',
   tagline: '599 findings, drills, and the exact words to say.',
   description:
     'An evidence-graded field guide to being better in company: thirteen chapters of what the science says, how to practice it, the myths to drop, and the words that work.',

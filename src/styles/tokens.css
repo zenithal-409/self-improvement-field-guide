@@ -1,21 +1,21 @@
 :root {
-  --jacket: #1c2b22;
-  --jacket-soft: #243528;
-  --jacket-ink: #f1efe3;
-  --paper: #f1efe3;
-  --panel: #faf9f0;
-  --ink: #232e26;
-  --ink-soft: #5d675c;
-  --moss: #3e6b3f;
-  --moss-deep: #2c4f2e;
-  --strong: #2e6b46;
-  --moderate: #77681c;
-  --mixed: #7d5220;
-  --emerging: #4f5d72;
-  --myth: #8a3226;
-  --line: rgba(35, 46, 38, 0.16);
-  --line-strong: rgba(35, 46, 38, 0.45);
-  --focus: #3e6b3f;
+  --jacket: #111111;
+  --jacket-soft: #1c1c1c;
+  --jacket-ink: #f4f4f2;
+  --paper: #f2f2ef;
+  --panel: #fbfbfa;
+  --ink: #1a1a1a;
+  --ink-soft: #555555;
+  --moss: #222222;
+  --moss-deep: #000000;
+  --strong: #000000;
+  --moderate: #2e2e2e;
+  --mixed: #4a4a4a;
+  --emerging: #5f5f5f;
+  --myth: #757575;
+  --line: rgba(26, 26, 26, 0.16);
+  --line-strong: rgba(26, 26, 26, 0.45);
+  --focus: #222222;
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-body: 'DM Sans Variable', system-ui, sans-serif;
   --container: 1240px;
@@ -24,21 +24,21 @@
 
 [data-theme='dark'] {
   /* ---- dark: night field book ---- */
-  --jacket: #0e1811;
-  --jacket-soft: #16211a;
-  --jacket-ink: #f1efe3;
-  --paper: #131a15;
-  --panel: #18211b;
-  --ink: #e5e3d3;
-  --ink-soft: #97a394;
-  --moss: #8fc07e;
-  --moss-deep: #a8d498;
-  --strong: #52c48d;
-  --moderate: #c9b04a;
-  --mixed: #d19055;
-  --emerging: #8ba3c4;
-  --myth: #e06a56;
-  --line: rgba(229, 227, 211, 0.14);
-  --line-strong: rgba(229, 227, 211, 0.36);
-  --focus: #8fc07e;
+  --jacket: #0c0c0c;
+  --jacket-soft: #151515;
+  --jacket-ink: #f4f4f2;
+  --paper: #111111;
+  --panel: #181818;
+  --ink: #e8e8e8;
+  --ink-soft: #999999;
+  --moss: #e0e0e0;
+  --moss-deep: #ffffff;
+  --strong: #ffffff;
+  --moderate: #d0d0d0;
+  --mixed: #adadad;
+  --emerging: #909090;
+  --myth: #7a7a7a;
+  --line: rgba(232, 232, 232, 0.14);
+  --line-strong: rgba(232, 232, 232, 0.36);
+  --focus: #e0e0e0;
 }
