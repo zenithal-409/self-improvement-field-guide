@@ -5,6 +5,10 @@ import { chapters as tabs, slugify } from '../data/chapters';
 import readme from '../data/readme.json';
 import plan from '../data/plan.json';
 import sources from '../data/sources.json';
+import { parts } from '../data/parts';
+
+const partOf = new Map<string, string>();
+for (const part of parts) part.slugs.forEach((slug) => partOf.set(slug, part.label));
 
 const totalEntries = tabs.reduce((n: number, t: any) => n + t.entries.length, 0);
 const strong = tabs.reduce(
@@ -14,6 +18,11 @@ const strong = tabs.reduce(
 const weakSpot = readme.blocks.find((b: any) => b.title.toLowerCase() === 'find your weak spot');
 
 const chapterName = (t: any) => t.sheet;
+const grouped = parts.map((part) => ({
+  ...part,
+  chapters: tabs.filter((t: any) => part.slugs.includes(t.slug)),
+}));
+const partIndex = (slug: string) => partOf.get(slug) ?? '';
 ---
 
 <Base>
@@ -31,6 +40,37 @@ const chapterName = (t: any) => t.sheet;
         <span><strong>{plan.phases.reduce((n: number, p: any) => n + p.weeks.length, 0)}-week</strong> practice plan</span>
         <span><strong>{sources.studies.length}</strong> studies cited</span>
       </div>
+    </section>
+
+    <section class="starthere" aria-labelledby="starthere-title">
+      <p class="starthere__kicker">New here? Start with these three steps</p>
+      <h2 id="starthere-title">Your first week</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <div class="step__body">
+            <h3><a href="/self-improvement-field-guide/about">Read “Start here”</a></h3>
+            <p>Five minutes: what the evidence labels mean, how to run a scenario, and the safety rules.</p>
+          </div>
+          <a class="step__go" href="/self-improvement-field-guide/about">5 min →</a>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <div class="step__body">
+            <h3><a href="#finder">Find your weak spot</a></h3>
+            <p>Start from a symptom you recognise. Or begin at the top with <a href="/self-improvement-field-guide/chapters/mind">Mind</a>, then <a href="/self-improvement-field-guide/chapters/people">People</a>.</p>
+          </div>
+          <a class="step__go" href="#finder">Pick one →</a>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <div class="step__body">
+            <h3><a href="/self-improvement-field-guide/plan">Run the 12-week plan</a></h3>
+            <p>One drill a day, two minutes minimum. Or open <a href="/self-improvement-field-guide/drill">today’s daily drill</a> and do just that.</p>
+          </div>
+          <a class="step__go" href="/self-improvement-field-guide/plan">See the plan →</a>
+        </li>
+      </ol>
     </section>
 
     {weakSpot && (
@@ -58,19 +98,31 @@ const chapterName = (t: any) => t.sheet;
     )}
 
     <section class="contents" aria-labelledby="contents">
-      <h2 id="contents">Contents</h2>
-      <ol class="toc">
-        {tabs.map((t: any) => (
-          <li>
-            <a href={`/self-improvement-field-guide/chapters/${t.slug}`} class="toc__row">
-              <span class="toc__num">{String(tabs.indexOf(t) + 1).padStart(2, '0')}</span>
-              <span class="toc__title">{chapterName(t)}</span>
-              <span class="toc__dots" aria-hidden="true"></span>
-              <span class="toc__kind">{t.kind === 'scenario' ? 'playbooks' : 'knowledge'}</span>
-              <span class="toc__count">{t.entries.length} entries</span>
-            </a>
-          </li>
-        ))}
+      <h2 id="contents">The guide, in three parts</h2>
+      <p class="contents__note">Work top to bottom as a beginner. Chapters are numbered in reading order.</p>
+      {grouped.map((part) => (
+        <section class="part" aria-labelledby={`part-${part.id}`}>
+          <header class="part__head">
+            <span class="part__label">{part.label}</span>
+            <h3 id={`part-${part.id}`}>{part.title}</h3>
+            <p>{part.blurb}</p>
+          </header>
+          <ol class="toc">
+            {part.chapters.map((t: any) => (
+              <li>
+                <a href={`/self-improvement-field-guide/chapters/${t.slug}`} class="toc__row">
+                  <span class="toc__num">{String(tabs.indexOf(t) + 1).padStart(2, '0')}</span>
+                  <span class="toc__title">{chapterName(t)}</span>
+                  <span class="toc__dots" aria-hidden="true"></span>
+                  <span class="toc__kind">{t.kind === 'scenario' ? 'playbooks' : 'knowledge'}</span>
+                  <span class="toc__count">{t.entries.length} entries</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      <ol class="toc toc--aux">
         <li>
           <a href="/self-improvement-field-guide/plan" class="toc__row toc__row--aux">
             <span class="toc__num">＋</span>
@@ -141,6 +193,85 @@ const chapterName = (t: any) => t.sheet;
     color: var(--ink);
   }
 
+  .starthere {
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    margin-bottom: 2.2rem;
+  }
+  .starthere__kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+  .starthere h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    margin-bottom: 1.2rem;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1rem 1.05rem 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .step__num {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .step__body {
+    flex: 1;
+  }
+  .step h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.4rem;
+  }
+  .step h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .step h3 a:hover {
+    color: var(--moss);
+    text-decoration: underline;
+  }
+  .step p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .step p a {
+    color: var(--moss);
+    font-weight: 600;
+  }
+  .step__go {
+    align-self: flex-start;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--moss);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 0.1rem;
+  }
+  .step__go:hover {
+    border-bottom-color: var(--moss);
+  }
   .finder {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -195,7 +326,45 @@ const chapterName = (t: any) => t.sheet;
   }
   .contents h2 {
     font-size: 1.8rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .contents__note {
+    color: var(--ink-soft);
+    margin-bottom: 1.4rem;
+  }
+  .part {
+    margin-bottom: 1.9rem;
+  }
+  .part__head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.8rem;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+  }
+  .part__label {
+    grid-row: span 2;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--moss);
+    border: 1px solid var(--line-strong);
+    padding: 0.18rem 0.45rem;
+    align-self: start;
+    margin-top: 0.25rem;
+  }
+  .part__head h3 {
+    font-size: 1.45rem;
+    line-height: 1.1;
+  }
+  .part__head p {
+    grid-column: 2;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+  }
+  .toc--aux {
+    margin-top: 1.4rem;
   }
   .toc {
     list-style: none;
@@ -248,7 +417,24 @@ const chapterName = (t: any) => t.sheet;
   .toc__row--aux .toc__title {
     color: var(--ink-soft);
   }
+  @media (max-width: 820px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
   @media (max-width: 640px) {
+    .part__head {
+      grid-template-columns: 1fr;
+      row-gap: 0.25rem;
+    }
+    .part__label {
+      grid-row: auto;
+      justify-self: start;
+      margin-top: 0;
+    }
+    .part__head p {
+      grid-column: 1;
+    }
     .toc__kind,
     .toc__count {
       display: none;

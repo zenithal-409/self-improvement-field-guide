@@ -14,7 +14,7 @@ interface Doc {
 const chapterName = (sheet: string) => sheet;
 
 const documents: Doc[] = [
-  { kind: 'Guide', title: 'Contents', description: 'Thirteen chapters, the weak-spot finder, and the evidence legend.', url: '/' },
+  { kind: 'Guide', title: 'Start here', description: 'Your first week, the weak-spot finder, and the guide in three parts.', url: '/self-improvement-field-guide/#' },
   { kind: 'Guide', title: 'The 12-week plan', description: plan.intro[0] ?? 'Three phases, twelve weeks, one five-minute daily drill.', url: '/self-improvement-field-guide/plan', keywords: 'program weeks drill habits tracker' },
   { kind: 'Guide', title: 'Sources', description: `${sources.studies.length} studies, the books worth your time, and free resources.`, url: '/self-improvement-field-guide/sources', keywords: 'bibliography studies books' },
   { kind: 'Guide', title: 'How to use this guide', description: readme.intro[0] ?? 'What the guide is and what the evidence labels mean.', url: '/self-improvement-field-guide/about', keywords: 'readme legend evidence' },
@@ -24,7 +24,7 @@ const documents: Doc[] = [
 
 for (const t of tabs) {
   const name = chapterName(t.sheet);
-  documents.push({ kind: 'Chapter', title: name, description: t.description, url: `/chapters/${t.slug}`, keywords: t.kind });
+  documents.push({ kind: 'Chapter', title: name, description: t.description, url: `/self-improvement-field-guide/chapters/${t.slug}`, keywords: t.kind });
   for (const e of t.entries as any[]) {
     const anchor = `/self-improvement-field-guide/chapters/${t.slug}#e${e.num}`;
     const first = (e.science ?? e.mistake ?? e.know ?? '').split(/(?<=[.!?])\s/)[0] ?? '';

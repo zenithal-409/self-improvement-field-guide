@@ -2,8 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import { chapters as tabs } from '../../data/chapters';
 import sources from '../../data/sources.json';
+import { parts } from '../../data/parts';
 
 const chapterName = (t: any) => t.sheet;
+const grouped = parts.map((part) => ({
+  ...part,
+  chapters: tabs.filter((t: any) => part.slugs.includes(t.slug)),
+}));
+const chapterOrder = (t: any) => tabs.indexOf(t) + 1;
 
 function studyCount(t: any) {
   const sheet = t.sheet.toUpperCase();
@@ -16,30 +22,48 @@ function studyCount(t: any) {
 }
 ---
 
-<Base title="Chapters" description="Thirteen chapters of evidence-graded social knowledge: what the science says, how to practice it, and the words that work.">
+<Base title="Chapters" description="Every chapter of the Field Guide in beginner reading order: foundations, real-life playbooks, and the advanced curriculum.">
   <div class="container">
     <header class="head">
+      <p class="kicker">Start at the top and work down</p>
       <h1>The chapters</h1>
       <p class="head__desc measure">
         {tabs.filter((t: any) => t.kind === 'scenario').length} playbook chapters and
-        {tabs.filter((t: any) => t.kind !== 'scenario').length} knowledge chapters. Playbook
-        chapters give you the exact words; knowledge chapters explain what to build.
+        {tabs.filter((t: any) => t.kind !== 'scenario').length} knowledge chapters, in reading order for a beginner.
+        Part I explains what to build. Part II gives you the exact words for real situations.
+        Part III goes deeper once the basics are running.
+      </p>
+      <p class="head__desc head__desc--path measure">
+        Not sure where to start? Read <a href="/self-improvement-field-guide/about">Start here</a>,
+        use the <a href="/self-improvement-field-guide/#finder">weak-spot finder</a>, or simply
+        open <strong>01 Mind</strong> and run one drill this week.
       </p>
     </header>
-    <ol class="grid">
-      {tabs.map((t: any, i: number) => (
-        <li class="card">
-          <a href={`/self-improvement-field-guide/chapters/${t.slug}`} class="card__link">
-            <span class="card__num mono">{String(i + 1).padStart(2, '0')}</span>
-            <span class="card__name">{chapterName(t)}</span>
-            <span class="card__desc">{t.description}</span>
-            <span class="card__meta">
-              {t.entries.length} entries{studyCount(t) > 0 ? ` · ${studyCount(t)} studies` : ''} · {t.kind === 'scenario' ? 'playbooks' : 'knowledge'}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ol>
+    {grouped.map((part) => (
+      <section class="part" aria-labelledby={`part-${part.id}`}>
+        <header class="part__head">
+          <span class="part__label">{part.label}</span>
+          <div>
+            <h2 id={`part-${part.id}`}>{part.title}</h2>
+            <p>{part.blurb}</p>
+          </div>
+        </header>
+        <ol class="grid">
+          {part.chapters.map((t: any) => (
+            <li class="card">
+              <a href={`/self-improvement-field-guide/chapters/${t.slug}`} class="card__link">
+                <span class="card__num mono">{String(chapterOrder(t)).padStart(2, '0')}</span>
+                <span class="card__name">{chapterName(t)}</span>
+                <span class="card__desc">{t.description}</span>
+                <span class="card__meta">
+                  {t.entries.length} entries{studyCount(t) > 0 ? ` · ${studyCount(t)} studies` : ''} · {t.kind === 'scenario' ? 'playbooks' : 'knowledge'}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
   </div>
 </Base>
 
@@ -78,7 +102,42 @@ function studyCount(t: any) {
   }
   .card__link:hover {
     border-color: var(--line-strong);
-    background: #fefefe;
+    background: var(--panel);
+  }
+  .head__desc--path {
+    margin-top: 0.8rem;
+    font-size: 0.98rem;
+  }
+  .part {
+    margin-bottom: 2.6rem;
+  }
+  .part__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1rem;
+  }
+  .part__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--moss);
+    border: 1px solid var(--line-strong);
+    padding: 0.18rem 0.45rem;
+    margin-top: 0.35rem;
+    white-space: nowrap;
+  }
+  .part__head h2 {
+    font-size: 1.7rem;
+    line-height: 1.05;
+  }
+  .part__head p {
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    margin-top: 0.25rem;
+    max-width: 68ch;
   }
   .card__num {
     font-size: 0.75rem;

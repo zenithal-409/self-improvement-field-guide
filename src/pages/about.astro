@@ -13,13 +13,32 @@ const intro = readme.blocks.filter((b: any) => introNames.includes(b.title.toLow
 <Base title="How to use this guide" description="What the guide is, how to run a scenario, what the evidence labels mean, and the safety rules.">
   <div class="container">
     <header class="head">
-      <p class="kicker">READ ME FIRST</p>
+      <p class="kicker">START HERE · READ ME FIRST</p>
       <h1>How to use this guide</h1>
+      <p class="head__lede measure">
+        Five minutes here saves you from reading the guide sideways. The short version: pick one
+        weak spot, read one chapter, run one drill for a week.
+      </p>
     </header>
+
+    <section class="path" aria-labelledby="path-title">
+      <h2 id="path-title">Your first three steps</h2>
+      <ol class="path__list">
+        <li>
+          <a href="#how-to-use-it"><strong>1. Read how to use it</strong><span>What the evidence labels mean and how to run a drill.</span></a>
+        </li>
+        <li>
+          <a href="/self-improvement-field-guide/#finder"><strong>2. Find your weak spot</strong><span>Start from a symptom you recognise, or begin with Mind → People.</span></a>
+        </li>
+        <li>
+          <a href="/self-improvement-field-guide/plan"><strong>3. Pick a plan</strong><span>Run the 12-week program, or just do today’s two-minute daily drill.</span></a>
+        </li>
+      </ol>
+    </section>
 
     <div class="body">
       {intro.map((b: any) => (
-        <section class="block">
+        <section class="block" id={b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
           <h2>{b.title}</h2>
           <p class="block__text">{b.text}</p>
         </section>
@@ -59,6 +78,56 @@ const intro = readme.blocks.filter((b: any) => introNames.includes(b.title.toLow
   }
   h1 {
     font-size: clamp(2.5rem, 5.5vw, 4rem);
+  }
+  .head__lede {
+    color: var(--ink-soft);
+    font-size: 1.08rem;
+    margin-top: 0.9rem;
+  }
+  .path {
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    padding: clamp(1.1rem, 3vw, 1.7rem);
+    margin-bottom: 2.4rem;
+    max-width: 860px;
+  }
+  .path h2 {
+    font-size: 1.55rem;
+    margin-bottom: 1rem;
+  }
+  .path__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+  }
+  .path__list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-decoration: none;
+    color: inherit;
+  }
+  .path__list a:hover {
+    border-color: var(--line-strong);
+  }
+  .path__list strong {
+    font-size: 0.98rem;
+  }
+  .path__list span {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 760px) {
+    .path__list {
+      grid-template-columns: 1fr;
+    }
   }
   .body {
     max-width: 74ch;
